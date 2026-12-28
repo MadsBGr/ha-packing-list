@@ -277,8 +277,12 @@ data:
 
 <details><summary><b>Development</b></summary>
 
+Needs the Python version the newest Home Assistant requires (currently 3.14); with an older one, pip
+silently installs an old Home Assistant to test against.
+
 ```bash
 pip install -r requirements_test.txt
+pip install -r requirements_test.txt -c "$(python -c 'import homeassistant, os; print(os.path.dirname(homeassistant.__file__))')/package_constraints.txt"
 pytest          # the integration
 npm install
 npm test        # the card
